@@ -52,7 +52,22 @@ void VulkanApplication::initialze()
         std::cout << "Vulkan version: " << VK_VERSION_MAJOR(props.apiVersion) << "."
                 << VK_VERSION_MINOR(props.apiVersion) << "."
                 << VK_VERSION_PATCH(props.apiVersion) << std::endl;
-        std::cout << "device type: " << props.deviceType << std::endl;
+		std::cout << "device type: " << props.deviceType << std::endl;
+
+        switch(props.deviceType) {
+            case VK_PHYSICAL_DEVICE_TYPE_OTHER:
+                std::cout << "device type: Other" << std::endl;
+                break;
+            case VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU:
+                std::cout << "device type: Integrated GPU" << std::endl;
+                break;
+            case VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU:
+                std::cout << "device type: Discrete GPU" << std::endl;
+                break;
+            default:
+                std::cout << "device type: Unknown" << std::endl;
+                break;
+        }
         std::cout << "pipelineCacheUUID: " << props.pipelineCacheUUID << std::endl;
         
         std::cout << "====================\n";
